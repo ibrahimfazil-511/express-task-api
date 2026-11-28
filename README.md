@@ -1,2 +1,3 @@
-# express-task-api
-"A lightweight RESTful backend API for task management built with Node.js and Express.js, featuring in-memory task storage, JSON payload limits, static file serving, and environment configuration."
+# Express Task Manager API
+
+A simple Node.js & Express.js backend server for managing tasks via REST API endpoints (`/api/tasks`), configured with `dotenv` and static file serving.
