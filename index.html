@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Planner</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    main {
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    h1, h2 {
+      margin: 0 0 16px;
+    }
+
+    section {
+      margin: 0 0 24px;
+      padding: 16px;
+    }
+
+    section p {
+      margin: 8px 0;
+    }
+
+    form div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+
+    input, textarea, button {
+      margin: 4px;
+      padding: 8px;
+    }
+
+    #message {
+      margin: 8px 0;
+      padding: 4px 0;
+    }
+
+    #tasks {
+      margin: 8px 0;
+      padding: 0 0 0 24px;
+    }
+
+    #tasks li {
+      margin: 8px 0;
+      padding: 4px;
+    }
+  </style>
+  <script src="/client.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Task Planner</h1>
+    <p>Keep track of your tasks. Add a task, update it, mark it complete, or delete it.</p>
+
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Task summary</h2>
+      <p>Total tasks: <span id="total-count">0</span></p>
+      <p>Completed tasks: <span id="completed-count">0</span></p>
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Add or edit a task</h2>
+      <form id="task-form">
+        <div>
+          <label for="title">Task title</label>
+          <input id="title" name="title" type="text" required maxlength="120">
+        </div>
+        <div>
+          <label for="description">Description (optional)</label>
+          <textarea id="description" name="description" rows="3" maxlength="500"></textarea>
+        </div>
+        <button id="submit-button" type="submit">Add task</button>
+        <button id="cancel-button" type="button" hidden>Cancel edit</button>
+      </form>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Tasks (<span id="list-count">0</span>)</h2>
+      <ul id="tasks" aria-label="Task list"></ul>
+    </section>
+  </main>
+</body>
+</html>
